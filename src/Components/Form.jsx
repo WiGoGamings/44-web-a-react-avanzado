@@ -25,7 +25,7 @@ export const Form = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors, isValid }
+    formState: { errors }
   } = useForm({
     resolver: yupResolver(schema),
     mode: 'onChange'
@@ -34,52 +34,74 @@ export const Form = () => {
   const onSubmit = (data) => {
     console.log(data)
   }
+
   return (
     <>
-      <div className='min-h-screen bg-gray-100 flex items-center justify-center px-4'>
-        <div className='w-full max-w-md rounded-xl bg-white p-6 shadow-lg sm:p-8'>
-          <h1 className='text-2xl font-bold text-center text-blue-700'>Registro De Usuario</h1>
-          <form onSubmit={handleSubmit(onSubmit)} className='mt-6 space-y-4'>
-            <input
-              type='text'
-              placeholder='Nombre Completo'
-              {...register('fullname')}
-              className='w-full rounded-md border border-gray-300 px-4 py-2 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition'
-            />
+      <div className='min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 px-4 py-12 text-slate-100'>
+        <div className='mx-auto w-full max-w-lg'>
+          <div className='relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-8'>
+            <div className='pointer-events-none absolute -top-24 right-6 h-40 w-40 rounded-full bg-cyan-500/20 blur-3xl' />
+            <div className='pointer-events-none absolute -bottom-24 left-6 h-40 w-40 rounded-full bg-fuchsia-500/15 blur-3xl' />
 
-            {errors.fullname && <p className='text-red-500 text-sm mt-1'>{errors.fullname.message}</p>}
-            <input
-              type='text'
-              placeholder='Correo Electrónico'
-              {...register('email')}
-              className='w-full rounded-md border border-gray-300 px-4 py-2 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition'
-            />
+            <div className='relative z-10 space-y-3 text-center'>
+              <span className='inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] uppercase tracking-[0.4em] text-cyan-100/80'>
+                registro 2026
+              </span>
+              <h1 className='text-3xl font-semibold tracking-tight text-transparent sm:text-4xl bg-gradient-to-r from-cyan-200 via-sky-200 to-fuchsia-200 bg-clip-text'>
+                Registro De Usuario
+              </h1>
+              <p className='text-sm text-slate-300'>
+                Completa los datos para crear tu cuenta.
+              </p>
+            </div>
 
-            {errors.email && <p className='text-red-500 text-sm mt-1'>{errors.email.message}</p>}
-            <input
-              type='text'
-              placeholder='Edad'
-              {...register('age')}
-              className='w-full rounded-md border border-gray-300 px-4 py-2 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition'
-            />
-            {errors.age && <p className='text-red-500 text-sm mt-1'>{errors.age.message}</p>}
-            <input
-              type='password'
-              placeholder='Contraseña'
-              {...register('password')}
-              className='w-full rounded-md border border-gray-300 px-4 py-2 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition'
-            />
-            {errors.password && <p className='text-red-500 text-sm mt-1'>{errors.password.message}</p>}
-            <input
-              type='password'
-              placeholder='Repetir Contraseña'
-              {...register('confirmPassword')}
-              className='w-full rounded-md border border-gray-300 px-4 py-2 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition'
-            />
-            {errors.confirmPassword && <p className='text-red-500 text-sm mt-1'>{errors.confirmPassword.message}</p>}
+            <form onSubmit={handleSubmit(onSubmit)} className='relative z-10 mt-6 space-y-4'>
+              <input
+                type='text'
+                placeholder='Nombre Completo'
+                {...register('fullname')}
+                className='w-full rounded-2xl border border-white/10 bg-slate-900/60 px-4 py-3 text-base text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-300/70'
+              />
 
-            <button type='submit' className='w-full rounded-md bg-blue-600 px-4 py-2 font-semibold text-white transition hover:bg-blue-700'>Registrar</button>
-          </form>
+              {errors.fullname && <p className='mt-1 text-sm text-red-500'>{errors.fullname.message}</p>}
+              <input
+                type='text'
+                placeholder='Correo Electrónico'
+                {...register('email')}
+                className='w-full rounded-2xl border border-white/10 bg-slate-900/60 px-4 py-3 text-base text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-300/70'
+              />
+
+              {errors.email && <p className='mt-1 text-sm text-red-500'>{errors.email.message}</p>}
+              <input
+                type='text'
+                placeholder='Edad'
+                {...register('age')}
+                className='w-full rounded-2xl border border-white/10 bg-slate-900/60 px-4 py-3 text-base text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-300/70'
+              />
+              {errors.age && <p className='mt-1 text-sm text-red-500'>{errors.age.message}</p>}
+              <input
+                type='password'
+                placeholder='Contraseña'
+                {...register('password')}
+                className='w-full rounded-2xl border border-white/10 bg-slate-900/60 px-4 py-3 text-base text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-300/70'
+              />
+              {errors.password && <p className='mt-1 text-sm text-red-500'>{errors.password.message}</p>}
+              <input
+                type='password'
+                placeholder='Repetir Contraseña'
+                {...register('confirmPassword')}
+                className='w-full rounded-2xl border border-white/10 bg-slate-900/60 px-4 py-3 text-base text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-300/70'
+              />
+              {errors.confirmPassword && <p className='mt-1 text-sm text-red-500'>{errors.confirmPassword.message}</p>}
+
+              <button
+                type='submit'
+                className='w-full rounded-2xl border border-cyan-200/40 bg-cyan-200/10 px-4 py-3 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-100 transition hover:border-cyan-200/70 hover:bg-cyan-200/20'
+              >
+                Registrar
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </>
